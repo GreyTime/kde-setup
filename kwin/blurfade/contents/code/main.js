@@ -1,30 +1,26 @@
 "use strict";
 
-// Blur Fade: Minimieren und "Desktop anzeigen" zeichnen Fenster weich, schrumpfen sie leicht
-// und blenden sie aus. Wiederherstellen laeuft rueckwaerts.
+// Blur Fade: Minimieren und "Desktop anzeigen" schrumpfen Fenster leicht und blenden sie aus. Wiederherstellen laeuft rueckwaerts.
 
 const blurFade = {
-    duration: 240,
-    scale: 0.94,
-    shader: null,
+    duration: 150,
+    scale: 0.96,
 
     loadConfig() {
-        blurFade.duration = 240;
+        blurFade.duration = 150;
     },
 
     // Animationsteile fuer "weg" (forward = true) oder "zurueck".
-    // Die Unschaerfe laeuft schnell vorneweg, die Deckkraft folgt spaeter,
-    // damit der Weichzeichner sichtbar bleibt.
+    // Ein echter Blur braucht mehrere Render-Durchgaenge, die Skript-Effekte nicht koennen;
+    // ein Einzel-Shader wirkt fleckig. Deshalb nur kurzes Ausblenden mit leichtem Schrumpfen.
     parts(forward) {
         const a = forward ? 0 : 1;
         const b = forward ? 1 : 0;
         const s = blurFade.scale;
         const d = blurFade.duration;
         return [
-            { type: Effect.ShaderUniform, uniform: "blurAmount", from: a, to: b,
-              duration: forward ? d * 0.55 : d, curve: forward ? QEasingCurve.OutQuad : QEasingCurve.InQuad },
             { type: Effect.Opacity, from: 1 - a, to: 1 - b,
-              curve: forward ? QEasingCurve.InQuad : QEasingCurve.OutQuad },
+              curve: QEasingCurve.OutQuad },
             { type: Effect.Scale, from: { value1: 1 - a * (1 - s), value2: 1 - a * (1 - s) },
                                   to:   { value1: 1 - b * (1 - s), value2: 1 - b * (1 - s) } },
         ];
@@ -45,7 +41,6 @@ const blurFade = {
             window: w,
             duration: blurFade.duration,
             curve: QEasingCurve.OutCubic,
-            fragmentShader: blurFade.shader,
             animations: blurFade.parts(true),
         };
         if (persistent) {
@@ -62,7 +57,6 @@ const blurFade = {
             window: w,
             duration: blurFade.duration,
             curve: QEasingCurve.OutCubic,
-            fragmentShader: blurFade.shader,
             animations: blurFade.parts(false),
         });
     },
@@ -92,7 +86,6 @@ const blurFade = {
     },
 
     init() {
-        blurFade.shader = effect.addFragmentShader(Effect.MapTexture | Effect.Modulate, "blurfade.frag");
         blurFade.loadConfig();
         effect.configChanged.connect(blurFade.loadConfig);
         // KWin 6.8: Minimieren meldet jedes Fenster selbst
