@@ -50,3 +50,8 @@ sleep 5
 
 theme-sync >/dev/null
 echo "Benutzer-Teil fertig."
+
+# Plasma-Stil graphit (Darkly-Basis, ruhige Fensteranzeige im Panel)
+mkdir -p "$HOME/.local/share/plasma/desktoptheme"
+ln -sfn "$R/plasma/graphit" "$HOME/.local/share/plasma/desktoptheme/graphit"
+plasma-apply-desktoptheme graphit || true

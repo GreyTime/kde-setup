@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [{"Name": "pele"}],
+        "Category": "Plasma Theme",
+        "Description": "Darkly with calm task manager highlights (Graphit design guide).",
+        "EnabledByDefault": true,
+        "Id": "graphit",
+        "License": "GPLv2",
+        "Name": "Graphit",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "5.0"
+}
