@@ -59,7 +59,7 @@ The accent normalisation in `theme-sync` keeps the accent at lightness 0.62 and 
 
 - Short and calm: 150–250 ms, curve OutCubic or OutQuad. Nothing bounces and nothing overshoots.
 - Respect the KDE `AnimationDurationFactor`, but make sure the effect stays visible at 0.5 (fixed minimum duration).
-- Opacity plus slight scaling instead of flying or wobbling (see `kwin/blurfade`). No blur shader in scripted effects: it can only do a single pass, which looks blotchy and loses the rounded corners.
+- Opacity plus slight scaling instead of flying or wobbling. No blur shader in scripted effects: it can only do a single pass, which looks blotchy and loses the rounded corners.
 - Never animate anything longer than 300 ms or anything that blocks input.
 
 ## Implementation by type

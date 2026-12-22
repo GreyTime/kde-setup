@@ -13,7 +13,6 @@ Ein ruhiger, moderner Look für KDE Plasma 6 auf CachyOS: Graphit-Grau mit dezen
 | `starship/starship.toml` | Schlanker Prompt in der Akzentfarbe |
 | `fastfetch/config.jsonc`, `bin/ff` | fastfetch mit Bild-Logo in kitty |
 | `plymouth/graphit` | Boot-Screen: Graphit-Verlauf, drehender Ring; ein eigenes `logo.png` im Theme-Ordner erscheint mittig darüber |
-| `kwin/blurfade` | Eigener KWin-Effekt: Minimieren und Desktop anzeigen (Meta+D) schrumpfen Fenster leicht und blenden sie aus (150 ms) |
 | `sddm/graphit` | Login-Theme: aktuelles Wallpaper, große Uhr links, Glas-Karte rechts |
 | `bin/theme-sync` | Holt die Akzentfarbe aus einem Bild und setzt sie für Plasma, kitty, Starship, Sperrbildschirm und Login |
 

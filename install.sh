@@ -28,10 +28,7 @@ for g in $(grep -oE '^\[Tiling\]\[[^]]+\](\[[^]]+\])?' "$C/kwinrc" | sort -u); d
   args=(); for p in "${parts[@]}"; do [[ -n "$p" ]] && args+=(--group "$p"); done
   kwriteconfig6 --file kwinrc "${args[@]}" --key padding 10
 done
-# KWin-Effekt Blur Fade statt Magic Lamp und Fenster beiseite
-mkdir -p "$HOME/.local/share/kwin/effects"
-ln -sfn "$R/kwin/blurfade" "$HOME/.local/share/kwin/effects/blurfade"
-kwriteconfig6 --file kwinrc --group Plugins --key blurfadeEnabled true
+# Keine Minimier-Animation (Magic Lamp und Fenster beiseite aus)
 kwriteconfig6 --file kwinrc --group Plugins --key magiclampEnabled false
 kwriteconfig6 --file kwinrc --group Plugins --key windowapertureEnabled false
 kwriteconfig6 --file krunnerrc --group General --key FreeFloating true
