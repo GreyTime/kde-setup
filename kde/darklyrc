@@ -1,0 +1,11 @@
+[Common]
+CornerRadius=10
+
+[Style]
+MenuOpacity=82
+DolphinSidebarOpacity=70
+DolphinViewOpacity=88
+MenuBarOpacity=84
+ToolBarOpacity=84
+TabBarOpacity=84
+AnimationsEnabled=true

@@ -1,0 +1,20 @@
+# Graphit-Prompt. Die Zeile "accent" setzt theme-sync.
+palette = "graphit"
+
+[palettes.graphit]
+accent = "#6bc2d1"
+dim = "#7c7d84"
+
+[directory]
+style = "bold accent"
+
+[character]
+success_symbol = "[❯](accent)"
+error_symbol = "[❯](red)"
+
+[git_branch]
+style = "dim"
+symbol = " "
+
+[cmd_duration]
+style = "dim"

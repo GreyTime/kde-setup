@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Passt Akzentfarbe, Terminal, Prompt und Login an ein Wallpaper an.
+
+theme-sync <bild>   Akzent aus dem Bild ziehen und überall setzen
+theme-sync          aktuelles Wallpaper von Bildschirm 0 nehmen
+"""
+import colorsys, os, re, shutil, signal, subprocess, sys
+from urllib.parse import unquote
+from PIL import Image
+
+HOME = os.path.expanduser("~")
+CFG = os.environ.get("XDG_CONFIG_HOME", HOME + "/.config")
+SDDM_DIR = "/var/lib/sddm-wall"
+
+
+def current_wallpaper():
+    js = ("desktops().forEach(function(d){if(d.screen!==0)return;"
+          "d.currentConfigGroup=['Wallpaper','org.kde.image','General'];print(d.readConfig('Image')+'\\n')})")
+    out = subprocess.run(["qdbus6", "org.kde.plasmashell", "/PlasmaShell",
+                          "org.kde.PlasmaShell.evaluateScript", js],
+                         capture_output=True, text=True, timeout=5, check=True).stdout
+    url = out.strip().split("\n")[0]
+    return unquote(url[7:]) if url.startswith("file://") else url
+
+
+def accent_from(path):
+    """Farbtonbereich mit dem meisten Farbgewicht, auf dunkles UI angepasst."""
+    im = Image.open(path).convert("RGB").resize((96, 54))
+    buckets = [[0.0, 0.0, 0.0, 0.0] for _ in range(24)]  # gewicht, r, g, b
+    for r, g, b in (im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata()):
+        h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+        if l < 0.12 or l > 0.92:
+            continue
+        w = s * (1 - abs(l - 0.5) * 1.4)
+        if w <= 0.08:
+            continue
+        bk = buckets[int(h * 24) % 24]
+        bk[0] += w; bk[1] += r * w; bk[2] += g * w; bk[3] += b * w
+    best = max(buckets, key=lambda b: b[0])
+    if best[0] < 2:  # fast graues Bild: neutrales Blaugrau
+        return "#8fa3b8"
+    r, g, b = (best[i] / best[0] / 255 for i in (1, 2, 3))
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    s = min(max(s, 0.45), 0.72)
+    l = 0.62
+    r, g, b = colorsys.hls_to_rgb(h, l, s)
+    return "#%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255))
+
+
+def apply_plasma(acc):
+    subprocess.run(["plasma-apply-colorscheme", "--accent-color", acc],
+                   stdout=subprocess.DEVNULL, check=False)
+
+
+def apply_kitty(acc):
+    path = CFG + "/kitty/accent.conf"
+    with open(path, "w") as f:
+        f.write("# von theme-sync geschrieben\n"
+                f"cursor {acc}\nurl_color {acc}\nactive_border_color {acc}\n"
+                f"selection_background {acc}\nselection_foreground #111214\n"
+                f"active_tab_background {acc}\nactive_tab_foreground #111214\n"
+                f"color4 {acc}\ncolor12 {acc}\n")
+    r = subprocess.run(["pgrep", "-x", "kitty"], capture_output=True, text=True)
+    for pid in r.stdout.split():
+        try:
+            os.kill(int(pid), signal.SIGUSR1)  # kitty lädt die Config neu
+        except OSError:
+            pass
+
+
+def apply_starship(acc):
+    path = CFG + "/starship.toml"
+    try:
+        txt = open(path).read()
+    except FileNotFoundError:
+        return
+    new = re.sub(r'(?m)^accent = ".*"$', f'accent = "{acc}"', txt)
+    if new != txt:
+        open(path, "w").write(new)
+
+
+def apply_lockscreen(img):
+    subprocess.run(["kwriteconfig6", "--file", "kscreenlockerrc", "--group", "Greeter", "--group", "Wallpaper",
+                    "--group", "org.kde.image", "--group", "General", "--key", "Image", "file://" + img], check=False)
+
+
+def apply_sddm(img, acc):
+    if not os.access(SDDM_DIR, os.W_OK):
+        return
+    im = Image.open(img).convert("RGB")
+    im.thumbnail((2560, 2560))
+    tmp = SDDM_DIR + "/.wall.jpg"
+    im.save(tmp, quality=90)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, SDDM_DIR + "/wall.jpg")
+    with open(SDDM_DIR + "/.theme.conf.user", "w") as f:
+        f.write(f"[General]\nbackground={SDDM_DIR}/wall.jpg\naccent={acc}\n")
+    os.chmod(SDDM_DIR + "/.theme.conf.user", 0o644)
+    os.replace(SDDM_DIR + "/.theme.conf.user", SDDM_DIR + "/theme.conf.user")
+
+
+def main():
+    img = sys.argv[1] if len(sys.argv) > 1 else current_wallpaper()
+    if img.startswith("file://"):
+        img = unquote(img[7:])
+    acc = accent_from(img)
+    apply_plasma(acc)
+    apply_kitty(acc)
+    apply_starship(acc)
+    apply_lockscreen(img)
+    apply_sddm(img, acc)
+    print(acc)
+
+
+if __name__ == "__main__":
+    main()
