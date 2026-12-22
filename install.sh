@@ -31,6 +31,7 @@ done
 # Keine Minimier-Animation (Magic Lamp und Fenster beiseite aus)
 kwriteconfig6 --file kwinrc --group Plugins --key magiclampEnabled false
 kwriteconfig6 --file kwinrc --group Plugins --key windowapertureEnabled false
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize None
 kwriteconfig6 --file kwinrc --group Effect-blur --key BlurStrength 15
 kwriteconfig6 --file kwinrc --group Effect-blur --key NoiseStrength 0
 kwriteconfig6 --file krunnerrc --group General --key FreeFloating true
