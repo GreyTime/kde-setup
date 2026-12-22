@@ -2,10 +2,10 @@
 CornerRadius=10
 
 [Style]
-MenuOpacity=82
-DolphinSidebarOpacity=70
-DolphinViewOpacity=88
-MenuBarOpacity=84
-ToolBarOpacity=84
-TabBarOpacity=84
 AnimationsEnabled=true
+DolphinSidebarOpacity=34
+DolphinViewOpacity=46
+MenuBarOpacity=56
+MenuOpacity=52
+TabBarOpacity=56
+ToolBarOpacity=56

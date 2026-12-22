@@ -79,8 +79,8 @@ BlurTransparentTitleBars=true
 OpaqueMaximizedTitleBars=false
 OverrideTitleBarOpacityActive=false
 OverrideTitleBarOpacityInactive=false
-TitleBarOpacityActive=84
-TitleBarOpacityInactive=70
+TitleBarOpacityActive=56
+TitleBarOpacityInactive=46
 
 [ButtonSizing]
 ButtonCornerRadius=SameAsWindow
@@ -167,8 +167,8 @@ WindowOutlineAccentWithContrastOpacityActive=50
 WindowOutlineAccentWithContrastOpacityInactive=20
 WindowOutlineContrastFromColorSchemeActive=false
 WindowOutlineContrastFromColorSchemeInactive=false
-WindowOutlineContrastOpacityActive=25
-WindowOutlineContrastOpacityInactive=25
+WindowOutlineContrastOpacityActive=12
+WindowOutlineContrastOpacityInactive=7
 WindowOutlineCustomColorActive=0,0,0
 WindowOutlineCustomColorInactive=0,0,0
 WindowOutlineCustomColorOpacityActive=60
