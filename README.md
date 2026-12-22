@@ -12,6 +12,7 @@ Ein ruhiger, moderner Look für KDE Plasma 6 auf CachyOS: Graphit-Grau mit dezen
 | `kitty/graphit.conf` | kitty-Theme, 84 % Deckkraft mit Blur, Geist Mono |
 | `starship/starship.toml` | Schlanker Prompt in der Akzentfarbe |
 | `fastfetch/config.jsonc`, `bin/ff` | fastfetch mit Bild-Logo in kitty |
+| `plymouth/graphit` | Boot-Screen: Graphit-Verlauf, drehender Ring; ein eigenes `logo.png` im Theme-Ordner erscheint mittig darüber |
 | `sddm/graphit` | Login-Theme: aktuelles Wallpaper, große Uhr links, Glas-Karte rechts |
 | `bin/theme-sync` | Holt die Akzentfarbe aus einem Bild und setzt sie für Plasma, kitty, Starship, Sperrbildschirm und Login |
 
@@ -29,6 +30,16 @@ paru -S --needed darkly otf-geist
 ```
 
 Danach in den Systemeinstellungen den App-Stil Darkly, die Fensterdeko Klassy, die Icons, den Cursor und die Schrift wählen, oder die Werte aus `kde/` übernehmen.
+
+## Boot-Screen
+
+```sh
+sudo install -Dm644 plymouth/graphit/* -t /usr/share/plymouth/themes/graphit/
+sudo install -m644 mein-logo.png /usr/share/plymouth/themes/graphit/logo.png   # optional
+sudo plymouth-set-default-theme -R graphit
+```
+
+Der KDE-Splash nach dem Login ist aus (`ksplashrc`: `Engine=none`), der Desktop kommt direkt.
 
 ## Akzent folgt dem Wallpaper
 

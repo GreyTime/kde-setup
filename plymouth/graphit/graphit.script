@@ -1,0 +1,45 @@
+// Graphit: Verlauf wie das Login-Theme, optional logo.png mittig, drehender Ring darunter.
+// Masse fuer 1440 Zeilen, s skaliert auf den Bildschirm.
+
+sw = Window.GetWidth();
+sh = Window.GetHeight();
+sx = Window.GetX();
+sy = Window.GetY();
+s = sh / 1440;
+
+Window.SetBackgroundTopColor(0.086, 0.09, 0.102);
+Window.SetBackgroundBottomColor(0.086, 0.09, 0.102);
+
+raw = Image("background.png");
+f = Math.Max(sw / raw.GetWidth(), sh / raw.GetHeight());
+bg = Sprite(raw.Scale(Math.Int(raw.GetWidth() * f), Math.Int(raw.GetHeight() * f)));
+bg.SetPosition(sx + (sw - raw.GetWidth() * f) / 2, sy + (sh - raw.GetHeight() * f) / 2, -100);
+
+ringSize = Math.Int(64 * s);
+ringY = sy + sh / 2 - ringSize / 2;
+
+logoRaw = Image("logo.png");
+if (logoRaw) {
+    lh = Math.Int(300 * s);
+    lw = Math.Int(logoRaw.GetWidth() * lh / logoRaw.GetHeight());
+    logo = Sprite(logoRaw.Scale(lw, lh));
+    gap = Math.Int(60 * s);
+    top = sy + (sh - (lh + gap + ringSize)) / 2;
+    logo.SetPosition(sx + (sw - lw) / 2, top, 10);
+    ringY = top + lh + gap;
+}
+
+for (i = 0; i < 36; i++) {
+    n = "" + i;
+    if (i < 10) n = "0" + i;
+    frame[i] = Image("ring-" + n + ".png").Scale(ringSize, ringSize);
+}
+ring = Sprite(frame[0]);
+ring.SetPosition(sx + (sw - ringSize) / 2, ringY, 10);
+
+tick = 0;
+fun refresh() {
+    tick++;
+    ring.SetImage(frame[Math.Int(tick / 2) % 36]);
+}
+Plymouth.SetRefreshFunction(refresh);

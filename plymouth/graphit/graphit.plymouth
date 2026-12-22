@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Graphit
+Description=Graphit-Verlauf, optional ein Logo (logo.png) mittig, Ring darunter
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/graphit
+ScriptFile=/usr/share/plymouth/themes/graphit/graphit.script

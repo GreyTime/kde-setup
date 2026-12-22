@@ -19,7 +19,8 @@ ln -sfn /var/lib/sddm-wall/theme.conf.user /usr/share/sddm/themes/graphit/theme.
 
 # Theme aktivieren (vorher Sicherung)
 CONF=/etc/sddm.conf.d/kde_settings.conf
-[[ -f "$CONF" ]] && cp -n "$CONF" "$CONF.bak-kde-setup"
+# Sicherung ausserhalb von sddm.conf.d, sonst liest SDDM sie mit ein
+[[ -f "$CONF" ]] && install -d /var/backups && cp -n "$CONF" /var/backups/sddm-kde_settings.conf.bak-kde-setup
 if grep -q '^Current=' "$CONF" 2>/dev/null; then
   sed -i 's/^Current=.*/Current=graphit/' "$CONF"
 else
