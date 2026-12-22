@@ -4,12 +4,12 @@
 // und blenden sie aus. Wiederherstellen laeuft rueckwaerts.
 
 const blurFade = {
-    duration: animationTime(260),
+    duration: animationTime(180),
     scale: 0.94,
     shader: null,
 
     loadConfig() {
-        blurFade.duration = animationTime(260);
+        blurFade.duration = animationTime(180);
     },
 
     // Animationsteile fuer "weg" (forward = true) oder "zurueck"
