@@ -4,24 +4,29 @@
 // und blenden sie aus. Wiederherstellen laeuft rueckwaerts.
 
 const blurFade = {
-    duration: animationTime(180),
+    duration: 240,
     scale: 0.94,
     shader: null,
 
     loadConfig() {
-        blurFade.duration = animationTime(180);
+        blurFade.duration = 240;
     },
 
-    // Animationsteile fuer "weg" (forward = true) oder "zurueck"
+    // Animationsteile fuer "weg" (forward = true) oder "zurueck".
+    // Die Unschaerfe laeuft schnell vorneweg, die Deckkraft folgt spaeter,
+    // damit der Weichzeichner sichtbar bleibt.
     parts(forward) {
         const a = forward ? 0 : 1;
         const b = forward ? 1 : 0;
         const s = blurFade.scale;
+        const d = blurFade.duration;
         return [
-            { type: Effect.Opacity, from: 1 - a, to: 1 - b },
+            { type: Effect.ShaderUniform, uniform: "blurAmount", from: a, to: b,
+              duration: forward ? d * 0.55 : d, curve: forward ? QEasingCurve.OutQuad : QEasingCurve.InQuad },
+            { type: Effect.Opacity, from: 1 - a, to: 1 - b,
+              curve: forward ? QEasingCurve.InQuad : QEasingCurve.OutQuad },
             { type: Effect.Scale, from: { value1: 1 - a * (1 - s), value2: 1 - a * (1 - s) },
                                   to:   { value1: 1 - b * (1 - s), value2: 1 - b * (1 - s) } },
-            { type: Effect.ShaderUniform, fragmentShader: blurFade.shader, uniform: "blurAmount", from: a, to: b },
         ];
     },
 

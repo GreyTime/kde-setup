@@ -64,3 +64,5 @@ Ohne Argument nimmt es das aktuelle Wallpaper von Bildschirm 0. Das Login-Theme 
 ## Lizenz
 
 GPL-3.0-or-later.
+
+Design-Regeln für eigene kleine Desktop-Tools: [DESIGN.md](DESIGN.md).
